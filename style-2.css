@@ -1,0 +1,750 @@
+/* =========================================================
+   RasoiCalc – responsive stylesheet
+   Replace <link href="style.css"> with <link href="catercalc.css">
+   ========================================================= */
+
+:root {
+  --green: #193c32;
+  --green-soft: #e3f1e8;
+  --ivory: #f5f3ec;
+  --border: #d9ded7;
+  --accent: #d99a45;
+  --white: #ffffff;
+  --text: #1c2b26;
+  --muted: #6d7a73;
+  --radius: 14px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  font-family:
+    'Segoe UI',
+    system-ui,
+    -apple-system,
+    Arial,
+    Helvetica,
+    sans-serif;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 16px 16px 40px;
+  background: var(--ivory);
+  color: var(--text);
+  line-height: 1.4;
+}
+
+/* Page width: one centred column, like the reference */
+body > form,
+body > .ingredient-list {
+  max-width: 720px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ---------- App header: logo + name (drawn with CSS) ---------- */
+/* Needs logo.svg in the same folder as this CSS file */
+body::before {
+  content: 'RasoiCalc';
+  display: flex;
+  align-items: center;
+  max-width: 720px;
+  min-height: 48px;
+  margin: 0 auto 4px;
+  padding-left: 58px;
+  background: url('logo.svg') no-repeat left center / 48px 48px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  color: var(--green);
+}
+
+/* Small footer */
+body::after {
+  content: 'RasoiCalc \2022  Plan the menu, we\2019ll do the maths';
+  display: block;
+  max-width: 720px;
+  margin: 24px auto 0;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* ---------- Card: order form ---------- */
+#dishForm {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-top: 12px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 3px rgba(25, 60, 50, 0.08);
+}
+
+#dishForm::before {
+  content: 'Create an order';
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+#dishForm > label[for='people'] {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-bottom: -4px;
+}
+
+#people {
+  width: 100%;
+  padding: 12px 14px;
+  font-size: 1.05rem;
+  color: var(--text);
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin-bottom: 6px;
+}
+
+#people:focus {
+  outline: 2px solid var(--green);
+  outline-offset: 1px;
+  border-color: var(--green);
+}
+
+/* ---------- Dish categories (accordions) ---------- */
+details {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--white);
+}
+
+summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border: none;
+  font-size: 0.98rem;
+  font-weight: 500;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+  background: var(--white);
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+summary::after {
+  content: '+';
+  font-size: 1.3rem;
+  line-height: 1;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+details[open] > summary {
+  background: var(--ivory);
+  color: var(--green);
+  border-bottom: 1px solid var(--border);
+}
+
+details[open] > summary::after {
+  content: '\2212'; /* minus sign */
+}
+
+summary:hover {
+  background: var(--ivory);
+}
+
+.options {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 4px 12px;
+  padding: 10px 14px 14px;
+  border: none;
+}
+
+.options label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 6px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.options label:hover {
+  background: var(--ivory);
+}
+
+input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  accent-color: var(--green);
+  cursor: pointer;
+}
+
+/* ---------- Submit button ---------- */
+button[type='submit'] {
+  width: 100%;
+  margin-top: 8px;
+  padding: 14px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--white);
+  background: var(--green);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    transform 0.05s;
+}
+
+button[type='submit']:hover {
+  background: #12302a;
+}
+
+button[type='submit']:active {
+  transform: scale(0.99);
+}
+
+button[type='submit']:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Card: ingredient summary ---------- */
+.ingredient-list {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: 0 1px 3px rgba(25, 60, 50, 0.08);
+}
+
+.ingredient-list:empty {
+  display: none;
+}
+
+/* The script prints an <h1> per dish + one for "Over All Ingredients" */
+.ingredient-list h1 {
+  margin: 22px 0 8px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--green);
+}
+
+.ingredient-list h1:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+
+/* Last section ("Over All Ingredients") gets an accent underline */
+.ingredient-list h1:last-of-type {
+  display: inline-block;
+  border-top: none;
+  padding: 0 0 4px;
+  border-bottom: 3px solid var(--accent);
+}
+
+/* Each ingredient row */
+.ingredient-list > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.95rem;
+}
+
+.ingredient-list > div:last-child {
+  border-bottom: none;
+}
+
+/* Works if you wrap the value in a span (see notes) */
+.ingredient-list > div span:last-child {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ---------- Tablet & up ---------- */
+@media (min-width: 768px) {
+  body {
+    padding: 28px 24px 56px;
+  }
+
+  #dishForm,
+  .ingredient-list {
+    padding: 26px;
+  }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 600px) {
+  body {
+    padding: 12px 10px 32px;
+  }
+
+  body::before {
+    min-height: 40px;
+    padding-left: 48px;
+    background-size: 40px 40px;
+    font-size: 1.3rem;
+  }
+
+  #dishForm,
+  .ingredient-list {
+    padding: 16px;
+    border-radius: 12px;
+  }
+
+  /* single column, bigger tap targets */
+  .options {
+    grid-template-columns: 1fr;
+    padding: 6px 10px 10px;
+  }
+
+  .options label {
+    padding: 12px 8px;
+    font-size: 1rem;
+  }
+
+  input[type='checkbox'] {
+    width: 22px;
+    height: 22px;
+  }
+
+  summary {
+    padding: 14px;
+  }
+
+  /* 16px stops iOS from zooming into the input */
+  #people {
+    font-size: 16px;
+  }
+
+  button[type='submit'] {
+    padding: 16px;
+  }
+}
+
+/* =========================================================
+   NEW – order details inputs + PDF download buttons
+   (append at the very end of style-2.css)
+   ========================================================= */
+
+#dishForm > .field-label {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-bottom: -4px;
+}
+
+.text-field {
+  width: 100%;
+  padding: 12px 14px;
+  font-size: 1.05rem;
+  color: var(--text);
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin-bottom: 6px;
+}
+
+.text-field:focus {
+  outline: 2px solid var(--green);
+  outline-offset: 1px;
+  border-color: var(--green);
+}
+
+.include-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  margin-bottom: 6px;
+  background: var(--ivory);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+/* Download buttons (below the static ingredient list) */
+#downloadActions {
+  max-width: 720px;
+  margin: 16px auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#downloadActions[hidden],
+.download-btn[hidden] {
+  display: none;
+}
+
+.download-btn {
+  width: 100%;
+  padding: 14px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--white);
+  background: var(--green);
+  border: 2px solid var(--green);
+  border-radius: 10px;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    transform 0.05s;
+}
+
+.download-btn:hover {
+  background: #12302a;
+}
+
+.download-btn:active {
+  transform: scale(0.99);
+}
+
+.download-btn:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.download-btn.secondary {
+  color: var(--green);
+  background: var(--white);
+}
+
+.download-btn.secondary:hover {
+  background: var(--green-soft);
+}
+
+@media (max-width: 600px) {
+  .text-field {
+    font-size: 16px; /* stops iOS zooming into the input */
+  }
+
+  .include-row {
+    padding: 14px 12px;
+    font-size: 1rem;
+  }
+
+  .download-btn {
+    padding: 16px;
+  }
+}
+
+/* =========================================================
+   NEW – Edit mode for the static ingredient list
+   (append at the very end of style-2.css)
+   ========================================================= */
+
+#listTools {
+  max-width: 720px;
+  margin: 0 auto 8px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+#listTools[hidden],
+#editHint[hidden] {
+  display: none;
+}
+
+#editHint {
+  flex: 1;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.edit-btn {
+  padding: 8px 20px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--green);
+  background: var(--white);
+  border: 2px solid var(--green);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.edit-btn:hover {
+  background: var(--green-soft);
+}
+
+.edit-btn.active {
+  color: var(--white);
+  background: var(--green);
+}
+
+.dish-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.mini-btn {
+  padding: 6px 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--white);
+  cursor: pointer;
+}
+
+.mini-btn.danger {
+  color: #b3261e;
+  border-color: #e6b8b5;
+}
+
+.mini-btn.danger:hover {
+  background: #fbeceb;
+}
+
+.edit-row {
+  align-items: center;
+}
+
+.edit-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.edit-controls input {
+  width: 96px;
+  padding: 6px 8px;
+  font-size: 0.95rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  text-align: right;
+}
+
+.edit-controls input:focus {
+  outline: 2px solid var(--green);
+  border-color: var(--green);
+}
+
+.edit-controls em {
+  min-width: 22px;
+  font-style: normal;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+@media (max-width: 600px) {
+  #listTools {
+    flex-wrap: wrap;
+  }
+
+  .edit-controls input {
+    width: 80px;
+    font-size: 16px; /* stops iOS zooming into the input */
+  }
+}
+
+/* =========================================================
+   NEW – in-app confirmation dialog (used by edit.js)
+   (append at the very end of style-2.css)
+   ========================================================= */
+
+.confirm-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(25, 60, 50, 0.45);
+  animation: confirm-fade 0.12s ease-out;
+}
+
+.confirm-box {
+  width: 100%;
+  max-width: 380px;
+  padding: 22px;
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: 0 10px 30px rgba(25, 60, 50, 0.25);
+}
+
+.confirm-box h2 {
+  margin: 0 0 8px;
+  font-size: 1.1rem;
+  color: var(--green);
+}
+
+.confirm-box p {
+  margin: 0 0 20px;
+  font-size: 0.95rem;
+  color: var(--text);
+  word-break: break-word;
+}
+
+.confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.confirm-actions button {
+  min-height: 44px;
+  padding: 10px 20px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.confirm-cancel {
+  color: var(--green);
+  background: var(--white);
+  border: 2px solid var(--border);
+}
+
+.confirm-cancel:hover {
+  background: var(--ivory);
+}
+
+.confirm-ok {
+  color: var(--white);
+  background: #b3261e;
+  border: 2px solid #b3261e;
+}
+
+.confirm-ok:hover {
+  background: #96201a;
+}
+
+.confirm-actions button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@keyframes confirm-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* "OK" button of plain message dialogs (green instead of red) */
+.confirm-ok.primary {
+  background: var(--green);
+  border-color: var(--green);
+}
+
+.confirm-ok.primary:hover {
+  background: #12302a;
+}
+
+/* =========================================================
+   NEW – language switch (English / हिंदी)
+   (append at the very end of style-2.css)
+   ========================================================= */
+
+body {
+  position: relative; /* lets the switch sit on the right of the headline */
+}
+
+.lang-toggle {
+  position: absolute;
+  top: 23px;
+  right: max(16px, calc(50% - 360px));
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--green);
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.lang-opt {
+  padding: 5px 12px;
+  border-radius: 999px;
+  line-height: 1.2;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+
+.lang-opt.active {
+  color: var(--white);
+  background: var(--green);
+}
+
+.lang-toggle:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (min-width: 768px) {
+  .lang-toggle {
+    top: 35px;
+  }
+}
+
+@media (max-width: 600px) {
+  .lang-toggle {
+    top: 15px;
+    right: 10px;
+  }
+}
+
+/* Hindi mode: text that is drawn by CSS, a Devanagari-friendly font and line height */
+html[lang='hi'] #dishForm::before {
+  content: 'ऑर्डर बनाएँ';
+}
+
+html[lang='hi'] body::after {
+  content: 'RasoiCalc \2022  मेन्यू आप चुनिए, हिसाब हम करेंगे';
+}
+
+html[lang='hi'] *,
+html[lang='hi'] *::before,
+html[lang='hi'] *::after {
+  font-family:
+    'Segoe UI',
+    'Noto Sans Devanagari',
+    'Nirmala UI',
+    system-ui,
+    -apple-system,
+    Arial,
+    sans-serif;
+}
+
+html[lang='hi'] body {
+  line-height: 1.6;
+}

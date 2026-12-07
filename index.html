@@ -1,0 +1,882 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style-2.css" />
+    <!-- Hindi font (used on screen and for the Hindi PDFs) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" />
+  </head>
+  <body>
+    <!-- Language switch (sits on the right of the RasoiCalc headline) -->
+    <button
+      type="button"
+      id="langToggle"
+      class="lang-toggle"
+      aria-pressed="false"
+      aria-label="Language: English">
+      <span class="lang-opt active" data-lang="en">EN</span>
+      <span class="lang-opt" data-lang="hi">हिं</span>
+    </button>
+
+    <form id="dishForm" novalidate>
+      <label for="catererName" class="field-label" data-i18n="lblCaterer"
+        >Caterer's Name:</label
+      >
+      <input
+        type="text"
+        id="catererName"
+        class="text-field"
+        placeholder="e.g. Shahi Rasoi Caterers"
+        data-i18n-placeholder="phCaterer"
+        autocomplete="organization"
+        required />
+
+      <label for="clientName" class="field-label" data-i18n="lblClient"
+        >Client's Name:</label
+      >
+      <input
+        type="text"
+        id="clientName"
+        class="text-field"
+        placeholder="e.g. Ramesh Sharma"
+        data-i18n-placeholder="phClient"
+        autocomplete="off"
+        required />
+
+      <label for="clientAddress" class="field-label" data-i18n="lblAddress"
+        >Client's Address:</label
+      >
+      <input
+        type="text"
+        id="clientAddress"
+        class="text-field"
+        placeholder="e.g. B-42, Green Park Extension, New Delhi"
+        data-i18n-placeholder="phAddress"
+        autocomplete="off"
+        required />
+
+      <label for="includeIngredients" class="include-row">
+        <input type="checkbox" id="includeIngredients" />
+        <span data-i18n="lblInclude"
+          >Also generate ingredient list invoice</span
+        >
+      </label>
+
+      <label for="people" data-i18n="lblPeople">Number of people:</label>
+      <input type="number" id="people" min="1" value="1" required />
+
+      <details>
+        <summary>Water & Welcome Drinks</summary>
+        <div class="options">
+          <label><input type="checkbox" value="Water" /> Water</label>
+          <label><input type="checkbox" value="AamPanna" /> Aam Panna</label>
+          <label><input type="checkbox" value="Chaas" /> Chaas</label>
+          <label
+            ><input type="checkbox" value="MasalaChaas" /> Masala Chaas</label
+          >
+          <label><input type="checkbox" value="Lassi" /> Lassi</label>
+          <label
+            ><input type="checkbox" value="SweetLassi" /> Sweet Lassi</label
+          >
+          <label><input type="checkbox" value="Shikanji" /> Shikanji</label>
+          <label><input type="checkbox" value="NimbuPani" /> Nimbu Pani</label>
+          <label><input type="checkbox" value="Lemonade" /> Lemonade</label>
+          <label
+            ><input type="checkbox" value="MasalaLemonSoda" /> Masala Lemon
+            Soda</label
+          >
+          <label><input type="checkbox" value="Thandai" /> Thandai</label>
+          <label
+            ><input type="checkbox" value="FruitPunch" /> Fruit Punch</label
+          >
+        </div>
+      </details>
+
+      <details>
+        <summary>Juice & Milkshakes</summary>
+        <div class="options">
+          <label
+            ><input type="checkbox" value="AnjeerShake" /> Anjeer Shake</label
+          >
+          <label><input type="checkbox" value="BadamMilk" /> Badam Milk</label>
+          <label
+            ><input type="checkbox" value="BadamShake" /> Badam Shake</label
+          >
+          <label
+            ><input type="checkbox" value="BananaShake" /> Banana Shake</label
+          >
+          <label
+            ><input type="checkbox" value="ColdCoffee" /> Cold Coffee</label
+          >
+          <label
+            ><input type="checkbox" value="FruitJuice" /> Fruit Juice</label
+          >
+          <label
+            ><input type="checkbox" value="JamunShake" /> Jamun Shake</label
+          >
+          <label><input type="checkbox" value="Milkshake" /> Milkshake</label>
+          <label><input type="checkbox" value="NutsShake" /> Nuts Shake</label>
+          <label
+            ><input type="checkbox" value="OrangeJuice" /> Orange Juice</label
+          >
+          <label><input type="checkbox" value="OreoShake" /> Oreo Shake</label>
+          <label
+            ><input type="checkbox" value="WatermelonJuice" /> Watermelon
+            Juice</label
+          >
+          <label
+            ><input type="checkbox" value="WatermelonShake" /> Watermelon
+            Shake</label
+          >
+        </div>
+      </details>
+
+      <details>
+        <summary>Tea & Coffee</summary>
+        <div class="options">
+          <label
+            ><input type="checkbox" value="ElaichiChai" /> Elaichi Chai</label
+          >
+          <label
+            ><input type="checkbox" value="MasalaChai" /> Masala Chai</label
+          >
+          <label><input type="checkbox" value="Tea" /> Tea</label>
+          <label><input type="checkbox" value="Coffee" /> Coffee</label>
+        </div>
+      </details>
+
+      <details>
+        <summary>Soups</summary>
+        <div class="options">
+          <label><input type="checkbox" value="CornSoup" /> Corn Soup</label>
+          <label
+            ><input type="checkbox" value="HotAndSourSoup" /> Hot and Sour
+            Soup</label
+          >
+          <label
+            ><input type="checkbox" value="SweetCornSoup" /> Sweet Corn
+            Soup</label
+          >
+          <label
+            ><input type="checkbox" value="TomatoSoup" /> Tomato Soup</label
+          >
+          <label
+            ><input type="checkbox" value="VegetableSoup" /> Vegetable
+            Soup</label
+          >
+          <label
+            ><input type="checkbox" value="WontonSoup" /> Wonton Soup</label
+          >
+        </div>
+      </details>
+
+      <details>
+        <summary>Starters & Tandoori Items</summary>
+        <div class="options">
+          <label><input type="checkbox" value="AlooTikki" /> Aloo Tikki</label>
+          <label
+            ><input type="checkbox" value="CheeseBalls" /> Cheese Balls</label
+          >
+          <label><input type="checkbox" value="CornTikki" /> Corn Tikki</label>
+          <label
+            ><input type="checkbox" value="HaraBharaKebab" /> Hara Bhara
+            Kebab</label
+          >
+          <label
+            ><input type="checkbox" value="HariyaliPaneerTikka" /> Hariyali
+            Paneer Tikka</label
+          >
+          <label
+            ><input type="checkbox" value="PaneerTikka" /> Paneer Tikka</label
+          >
+          <label
+            ><input type="checkbox" value="PaneerPakora" /> Paneer Pakora</label
+          >
+          <label
+            ><input type="checkbox" value="TandooriPaneer" /> Tandoori
+            Paneer</label
+          >
+          <label><input type="checkbox" value="VegCutlet" /> Veg Cutlet</label>
+          <label
+            ><input type="checkbox" value="TandooriChicken" /> Tandoori
+            Chicken</label
+          >
+          <label
+            ><input type="checkbox" value="TandooriSnacks" /> Tandoori
+            Snacks</label
+          >
+          <label><input type="checkbox" value="SoyaChaap" /> Soya Chaap</label>
+          <label
+            ><input type="checkbox" value="SpringRolls" /> Spring Rolls</label
+          >
+          <label
+            ><input type="checkbox" value="VegSeekhKebab" /> Veg Seekh
+            Kebab</label
+          >
+        </div>
+      </details>
+
+      <details>
+        <summary>Chaat & Street Food</summary>
+        <div class="options">
+          <label><input type="checkbox" value="BhelPuri" /> Bhel Puri</label>
+          <label
+            ><input type="checkbox" value="DahiBhalla" /> Dahi Bhalla</label
+          >
+          <label
+            ><input type="checkbox" value="DahiPapdiChaat" /> Dahi Papdi
+            Chaat</label
+          >
+          <label><input type="checkbox" value="DahiPuri" /> Dahi Puri</label>
+          <label><input type="checkbox" value="PaniPuri" /> Pani Puri</label>
+          <label
+            ><input type="checkbox" value="PapdiChaat" /> Papdi Chaat</label
+          >
+          <label><input type="checkbox" value="SevPuri" /> Sev Puri</label>
+          <label
+            ><input type="checkbox" value="SamosaChaat" /> Samosa Chaat</label
+          >
+          <label><input type="checkbox" value="PavBhaji" /> Pav Bhaji</label>
+          <label
+            ><input type="checkbox" value="ChaatPapdi" /> Chaat Papdi</label
+          >
+        </div>
+      </details>
+
+      <details>
+        <summary>Snacks & Farsan</summary>
+        <div class="options">
+          <label
+            ><input type="checkbox" value="BreadPakora" /> Bread Pakora</label
+          >
+          <label><input type="checkbox" value="Dhokla" /> Dhokla</label>
+          <label
+            ><input type="checkbox" value="FrenchFries" /> French Fries</label
+          >
+          <label><input type="checkbox" value="Gulgule" /> Gulgule</label>
+          <label><input type="checkbox" value="Handvo" /> Handvo</label>
+          <label><input type="checkbox" value="Kachori" /> Kachori</label>
+          <label><input type="checkbox" value="Khaman" /> Khaman</label>
+          <label
+            ><input type="checkbox" value="MirchiVada" /> Mirchi Vada</label
+          >
+          <label
+            ><input type="checkbox" value="MoongDalPakoda" /> Moong Dal
+            Pakoda</label
+          >
+          <label><input type="checkbox" value="NamakPare" /> Namak Pare</label>
+          <label><input type="checkbox" value="Nankhatai" /> Nankhatai</label>
+          <label
+            ><input type="checkbox" value="OnionPakora" /> Onion Pakora</label
+          >
+          <label><input type="checkbox" value="Poha" /> Poha</label>
+          <label><input type="checkbox" value="Samosa" /> Samosa</label>
+          <label
+            ><input type="checkbox" value="SabudanaKhichdi" /> Sabudana
+            Khichdi</label
+          >
+          <label><input type="checkbox" value="Upma" /> Upma</label>
+          <label><input type="checkbox" value="VadaPav" /> Vada Pav</label>
+          <label
+            ><input type="checkbox" value="CheeseSandwich" /> Cheese
+            Sandwich</label
+          >
+          <label><input type="checkbox" value="Sandwich" /> Sandwich</label>
+          <label
+            ><input type="checkbox" value="JumboSandwich" /> Jumbo
+            Sandwich</label
+          >
+          <label><input type="checkbox" value="Toast" /> Toast</label>
+          <label><input type="checkbox" value="Rusk" /> Rusk</label>
+        </div>
+      </details>
+
+      <details>
+        <summary>Salad</summary>
+        <div class="options">
+          <label
+            ><input type="checkbox" value="CucumberSalad" /> Cucumber
+            Salad</label
+          >
+          <label
+            ><input type="checkbox" value="FruitChaat" /> Fruit Chaat</label
+          >
+          <label
+            ><input type="checkbox" value="GreenSalad" /> Green Salad</label
+          >
+          <label
+            ><input type="checkbox" value="IndianSalad" /> Indian Salad</label
+          >
+          <label
+            ><input type="checkbox" value="OnionSalad" /> Onion Salad</label
+          >
+          <label
+            ><input type="checkbox" value="SproutsSalad" /> Sprouts Salad</label
+          >
+          <label
+            ><input type="checkbox" value="TossedSalad" /> Tossed Salad</label
+          >
+          <label
+            ><input type="checkbox" value="WatermelonSalad" /> Watermelon
+            Salad</label
+          >
+        </div>
+      </details>
+
+      <details>
+        <summary>Raita & Dahi Items</summary>
+        <div class="options">
+          <label
+            ><input type="checkbox" value="BoondiRaita" /> Boondi Raita</label
+          >
+          <label
+            ><input type="checkbox" value="CucumberRaita" /> Cucumber
+            Raita</label
+          >
+          <label
+            ><input type="checkbox" value="PineappleRaita" /> Pineapple
+            Raita</label
+          >
+          <label
+            ><input type="checkbox" value="PlainRaita" /> Plain Raita</label
+          >
+          <label><input type="checkbox" value="Dahi" /> Dahi</label>
+          <label
+            ><input type="checkbox" value="YogurtRaita" /> Yogurt Raita</label
+          >
+        </div>
+      </details>
+
+      <details>
+        <summary>Chutney, Achar & Papad</summary>
+        <div class="options">
+          <label
+            ><input type="checkbox" value="CoconutChutney" /> Coconut
+            Chutney</label
+          >
+          <label
+            ><input type="checkbox" value="GreenChutney" /> Green Chutney</label
+          >
+          <label
+            ><input type="checkbox" value="TamarindChutney" /> Tamarind
+            Chutney</label
+          >
+          <label
+            ><input type="checkbox" value="TomatoChutney" /> Tomato
+            Chutney</label
+          >
+          <label
+            ><input type="checkbox" value="MangoPickle" /> Mango Pickle
+            (Achar)</label
+          >
+          <label
+            ><input type="checkbox" value="MixedPickle" /> Mixed Pickle</label
+          >
+          <label><input type="checkbox" value="Papad" /> Papad</label>
+          <label
+            ><input type="checkbox" value="MasalaPapad" /> Masala Papad</label
+          >
+          <label><input type="checkbox" value="UdadPapad" /> Udad Papad</label>
+        </div>
+      </details>
+
+      <details>
+        <summary>Sabji</summary>
+        <div class="options">
+          <label><input type="checkbox" value="AlooDum" /> Aloo Dum</label>
+          <label><input type="checkbox" value="AlooGobi" /> Aloo Gobi</label>
+          <label><input type="checkbox" value="AlooJeera" /> Aloo Jeera</label>
+          <label><input type="checkbox" value="AlooMatar" /> Aloo Matar</label>
+          <label><input type="checkbox" value="Avial" /> Avial</label>
+          <label
+            ><input type="checkbox" value="BainganBharta" /> Baingan
+            Bharta</label
+          >
+          <label
+            ><input type="checkbox" value="BhindiMasala" /> Bhindi Masala</label
+          >
+          <label
+            ><input type="checkbox" value="ChilliPaneer" /> Chilli Paneer</label
+          >
+          <label
+            ><input type="checkbox" value="GatteKiSabzi" /> Gatte Ki
+            Sabzi</label
+          >
+          <label
+            ><input type="checkbox" value="GobhiMasala" /> Gobhi Masala</label
+          >
+          <label
+            ><input type="checkbox" value="GobiManchurian" /> Gobi
+            Manchurian</label
+          >
+          <label><input type="checkbox" value="HingAloo" /> Hing Aloo</label>
+          <label
+            ><input type="checkbox" value="KadaiPaneer" /> Kadai Paneer</label
+          >
+          <label><input type="checkbox" value="KajuCurry" /> Kaju Curry</label>
+          <label
+            ><input type="checkbox" value="KarelaMasala" /> Karela Masala</label
+          >
+          <label
+            ><input type="checkbox" value="LaukiKofta" /> Lauki Kofta</label
+          >
+          <label
+            ><input type="checkbox" value="MalaiKofta" /> Malai Kofta</label
+          >
+          <label
+            ><input type="checkbox" value="MatarPaneer" /> Matar Paneer</label
+          >
+          <label
+            ><input type="checkbox" value="MethiMalaiMutter" /> Methi Malai
+            Mutter</label
+          >
+          <label><input type="checkbox" value="MixVeg" /> Mix Veg</label>
+          <label
+            ><input type="checkbox" value="MushroomMasala" /> Mushroom
+            Masala</label
+          >
+          <label
+            ><input type="checkbox" value="NavratanKorma" /> Navratan
+            Korma</label
+          >
+          <label
+            ><input type="checkbox" value="PalakPaneer" /> Palak Paneer</label
+          >
+          <label
+            ><input type="checkbox" value="PaneerBhurji" /> Paneer Bhurji</label
+          >
+          <label
+            ><input type="checkbox" value="PaneerButterMasala" /> Paneer Butter
+            Masala</label
+          >
+          <label
+            ><input type="checkbox" value="PaneerDoPyaza" /> Paneer Do
+            Pyaza</label
+          >
+          <label
+            ><input type="checkbox" value="PaneerLababdar" /> Paneer
+            Lababdar</label
+          >
+          <label
+            ><input type="checkbox" value="ShahiPaneer" /> Shahi Paneer</label
+          >
+          <label
+            ><input type="checkbox" value="TindaMasala" /> Tinda Masala</label
+          >
+          <label
+            ><input type="checkbox" value="TuraiSabzi" /> Turai Sabzi</label
+          >
+          <label><input type="checkbox" value="Undhiyu" /> Undhiyu</label>
+          <label><input type="checkbox" value="YamFry" /> Yam Fry</label>
+          <label
+            ><input type="checkbox" value="ZucchiniStirFry" /> Zucchini Stir
+            Fry</label
+          >
+          <label
+            ><input type="checkbox" value="BainganMasala" /> Baingan
+            Masala</label
+          >
+        </div>
+      </details>
+
+      <details>
+        <summary>Dal, Chole & Kadhi</summary>
+        <div class="options">
+          <label><input type="checkbox" value="ArharDal" /> Arhar Dal</label>
+          <label><input type="checkbox" value="ChanaDal" /> Chana Dal</label>
+          <label
+            ><input type="checkbox" value="ChanaMasala" /> Chana Masala</label
+          >
+          <label><input type="checkbox" value="Chole" /> Chole</label>
+          <label
+            ><input type="checkbox" value="AmritsariChole" /> Amritsari
+            Chole</label
+          >
+          <label><input type="checkbox" value="DalFry" /> Dal Fry</label>
+          <label
+            ><input type="checkbox" value="DalMakhani" /> Dal Makhani</label
+          >
+          <label><input type="checkbox" value="DalTadka" /> Dal Tadka</label>
+          <label><input type="checkbox" value="DhabaDal" /> Dhaba Dal</label>
+          <label
+            ><input type="checkbox" value="GujaratiKadhi" /> Gujarati
+            Kadhi</label
+          >
+          <label
+            ><input type="checkbox" value="KadhiPakora" /> Kadhi Pakora</label
+          >
+          <label
+            ><input type="checkbox" value="LobhiaMasala" /> Lobhia Masala</label
+          >
+          <label
+            ><input type="checkbox" value="PanchmelDal" /> Panchmel Dal</label
+          >
+          <label
+            ><input type="checkbox" value="PindiChole" /> Pindi Chole</label
+          >
+          <label><input type="checkbox" value="Rajma" /> Rajma</label>
+          <label
+            ><input type="checkbox" value="RajmaMasala" /> Rajma Masala</label
+          >
+          <label
+            ><input type="checkbox" value="RajasthaniKadhi" /> Rajasthani
+            Kadhi</label
+          >
+          <label><input type="checkbox" value="YellowDal" /> Yellow Dal</label>
+          <label><input type="checkbox" value="UradDal" /> Urad Dal</label>
+        </div>
+      </details>
+
+      <details>
+        <summary>Rice, Pulao & Biryani</summary>
+        <div class="options">
+          <label><input type="checkbox" value="Biryani" /> Biryani</label>
+          <label
+            ><input type="checkbox" value="VegBiryani" /> Veg Biryani</label
+          >
+          <label
+            ><input type="checkbox" value="NonVegBiryani" /> Non-Veg
+            Biryani</label
+          >
+          <label
+            ><input type="checkbox" value="EggFriedRice" /> Egg Fried
+            Rice</label
+          >
+          <label><input type="checkbox" value="FriedRice" /> Fried Rice</label>
+          <label><input type="checkbox" value="GheeRice" /> Ghee Rice</label>
+          <label><input type="checkbox" value="JeeraRice" /> Jeera Rice</label>
+          <label><input type="checkbox" value="LemonRice" /> Lemon Rice</label>
+          <label
+            ><input type="checkbox" value="MutterPulao" /> Mutter Pulao</label
+          >
+          <label><input type="checkbox" value="PeasPulao" /> Peas Pulao</label>
+          <label><input type="checkbox" value="PlainRice" /> Plain Rice</label>
+          <label><input type="checkbox" value="Pulao" /> Pulao</label>
+          <label
+            ><input type="checkbox" value="QuinoaPulao" /> Quinoa Pulao</label
+          >
+          <label
+            ><input type="checkbox" value="SchezwanFriedRice" /> Schezwan Fried
+            Rice</label
+          >
+          <label><input type="checkbox" value="TawaPulao" /> Tawa Pulao</label>
+          <label
+            ><input type="checkbox" value="YellowRice" /> Yellow Rice</label
+          >
+          <label
+            ><input type="checkbox" value="ZafraniPulao" /> Zafrani Pulao</label
+          >
+          <label
+            ><input type="checkbox" value="YakhniPulao" /> Yakhni Pulao</label
+          >
+        </div>
+      </details>
+
+      <details>
+        <summary>Roti, Naan & Indian Breads</summary>
+        <div class="options">
+          <label><input type="checkbox" value="BajraRoti" /> Bajra Roti</label>
+          <label><input type="checkbox" value="Bhatura" /> Bhatura</label>
+          <label
+            ><input type="checkbox" value="ButterNaan" /> Butter Naan</label
+          >
+          <label
+            ><input type="checkbox" value="GarlicNaan" /> Garlic Naan</label
+          >
+          <label><input type="checkbox" value="JowarRoti" /> Jowar Roti</label>
+          <label
+            ><input type="checkbox" value="LachhaParatha" /> Lachha
+            Paratha</label
+          >
+          <label><input type="checkbox" value="Naan" /> Naan</label>
+          <label><input type="checkbox" value="Paratha" /> Paratha</label>
+          <label><input type="checkbox" value="Puri" /> Puri</label>
+          <label
+            ><input type="checkbox" value="RoomaliRoti" /> Roomali Roti</label
+          >
+          <label><input type="checkbox" value="Roti" /> Roti</label>
+          <label
+            ><input type="checkbox" value="StuffedParatha" /> Stuffed
+            Paratha</label
+          >
+          <label
+            ><input type="checkbox" value="TandooriNaan" /> Tandoori Naan</label
+          >
+          <label
+            ><input type="checkbox" value="TandooriRoti" /> Tandoori Roti</label
+          >
+          <label><input type="checkbox" value="Kulcha" /> Kulcha</label>
+          <label><input type="checkbox" value="Thepla" /> Thepla</label>
+          <label><input type="checkbox" value="Litti" /> Litti</label>
+        </div>
+      </details>
+
+      <details>
+        <summary>South Indian Food</summary>
+        <div class="options">
+          <label><input type="checkbox" value="Dosa" /> Dosa</label>
+          <label><input type="checkbox" value="Idli" /> Idli</label>
+          <label
+            ><input type="checkbox" value="IdliSambhar" /> Idli Sambhar</label
+          >
+          <label
+            ><input type="checkbox" value="MasalaDosa" /> Masala Dosa</label
+          >
+          <label
+            ><input type="checkbox" value="MysoreDosa" /> Mysore Dosa</label
+          >
+          <label><input type="checkbox" value="Pesarattu" /> Pesarattu</label>
+          <label><input type="checkbox" value="Rasam" /> Rasam</label>
+          <label><input type="checkbox" value="RavaDosa" /> Rava Dosa</label>
+          <label><input type="checkbox" value="Sambhar" /> Sambhar</label>
+          <label><input type="checkbox" value="Uttapam" /> Uttapam</label>
+          <label
+            ><input type="checkbox" value="CoconutChutney" /> Coconut
+            Chutney</label
+          >
+        </div>
+      </details>
+
+      <details>
+        <summary>Chinese & Continental</summary>
+        <div class="options">
+          <label
+            ><input type="checkbox" value="HakkaNoodles" /> Hakka Noodles</label
+          >
+          <label><input type="checkbox" value="Noodles" /> Noodles</label>
+          <label
+            ><input type="checkbox" value="VegManchurian" /> Veg
+            Manchurian</label
+          >
+          <label
+            ><input type="checkbox" value="GobhiManchurian" /> Gobhi
+            Manchurian</label
+          >
+          <label
+            ><input type="checkbox" value="HoneyChilliPotato" /> Honey Chilli
+            Potato</label
+          >
+          <label
+            ><input type="checkbox" value="ChilliPaneer" /> Chilli Paneer</label
+          >
+          <label
+            ><input type="checkbox" value="SchezwanFriedRice" /> Schezwan Fried
+            Rice</label
+          >
+          <label
+            ><input type="checkbox" value="WhiteSaucePasta" /> White Sauce
+            Pasta</label
+          >
+          <label><input type="checkbox" value="Waffles" /> Waffles</label>
+        </div>
+      </details>
+
+      <details>
+        <summary>Non-Veg Main Course</summary>
+        <div class="options">
+          <label
+            ><input type="checkbox" value="ButterChicken" /> Butter
+            Chicken</label
+          >
+          <label><input type="checkbox" value="EggCurry" /> Egg Curry</label>
+          <label
+            ><input type="checkbox" value="MuttonCurry" /> Mutton Curry</label
+          >
+          <label><input type="checkbox" value="Qeema" /> Qeema</label>
+          <label
+            ><input type="checkbox" value="ChickenCurry" /> Chicken Curry</label
+          >
+          <label
+            ><input type="checkbox" value="ChickenKorma" /> Chicken Korma</label
+          >
+          <label><input type="checkbox" value="Xacuti" /> Xacuti</label>
+        </div>
+      </details>
+
+      <details>
+        <summary>Sweets & Mithai</summary>
+        <div class="options">
+          <label
+            ><input type="checkbox" value="AngooriRabdi" /> Angoori Rabdi</label
+          >
+          <label><input type="checkbox" value="AttaHalwa" /> Atta Halwa</label>
+          <label><input type="checkbox" value="Basundi" /> Basundi</label>
+          <label
+            ><input type="checkbox" value="ElaichiKheer" /> Elaichi Kheer</label
+          >
+          <label
+            ><input type="checkbox" value="GajarHalwa" /> Gajar Halwa</label
+          >
+          <label><input type="checkbox" value="Gujiya" /> Gujiya</label>
+          <label
+            ><input type="checkbox" value="GulabJamun" /> Gulab Jamun</label
+          >
+          <label><input type="checkbox" value="Imarti" /> Imarti</label>
+          <label><input type="checkbox" value="Jalebi" /> Jalebi</label>
+          <label><input type="checkbox" value="KajuKatli" /> Kaju Katli</label>
+          <label><input type="checkbox" value="Kheer" /> Kheer</label>
+          <label><input type="checkbox" value="Laddoo" /> Laddoo</label>
+          <label><input type="checkbox" value="Lapsi" /> Lapsi</label>
+          <label
+            ><input type="checkbox" value="MalaiSandwich" /> Malai
+            Sandwich</label
+          >
+          <label><input type="checkbox" value="Malpua" /> Malpua</label>
+          <label
+            ><input type="checkbox" value="MoongDalHalwa" /> Moong Dal
+            Halwa</label
+          >
+          <label><input type="checkbox" value="MysorePak" /> Mysore Pak</label>
+          <label><input type="checkbox" value="Peda" /> Peda</label>
+          <label><input type="checkbox" value="Pinni" /> Pinni</label>
+          <label><input type="checkbox" value="Rabdi" /> Rabdi</label>
+          <label><input type="checkbox" value="Rasgulla" /> Rasgulla</label>
+          <label><input type="checkbox" value="Rasmalai" /> Rasmalai</label>
+          <label><input type="checkbox" value="Seviyan" /> Seviyan</label>
+          <label
+            ><input type="checkbox" value="ShahiTukda" /> Shahi Tukda</label
+          >
+          <label
+            ><input type="checkbox" value="SheerKhurma" /> Sheer Khurma</label
+          >
+          <label><input type="checkbox" value="Shrikhand" /> Shrikhand</label>
+          <label><input type="checkbox" value="TilLaddoo" /> Til Laddoo</label>
+          <label
+            ><input type="checkbox" value="WheatHalwa" /> Wheat Halwa</label
+          >
+          <label><input type="checkbox" value="Zarda" /> Zarda</label>
+          <label
+            ><input type="checkbox" value="ZafraniKheer" /> Zafrani Kheer</label
+          >
+          <label
+            ><input type="checkbox" value="QubaniKaMeetha" /> Qubani Ka
+            Meetha</label
+          >
+          <label
+            ><input type="checkbox" value="DryFruitKheer" /> Dry Fruit
+            Kheer</label
+          >
+        </div>
+      </details>
+
+      <details>
+        <summary>Ice Cream & Frozen Desserts</summary>
+        <div class="options">
+          <label><input type="checkbox" value="IceCream" /> Ice Cream</label>
+          <label
+            ><input type="checkbox" value="VanillaIceCream" /> Vanilla Ice
+            Cream</label
+          >
+          <label
+            ><input type="checkbox" value="ChocolateIceCream" /> Chocolate Ice
+            Cream</label
+          >
+          <label
+            ><input type="checkbox" value="KesarPistaKulfi" /> Kesar Pista
+            Kulfi</label
+          >
+          <label><input type="checkbox" value="Kulfi" /> Kulfi</label>
+          <label><input type="checkbox" value="Falooda" /> Falooda</label>
+        </div>
+      </details>
+
+      <details>
+        <summary>Bakery & Western Desserts</summary>
+        <div class="options">
+          <label
+            ><input type="checkbox" value="EgglessCake" /> Eggless Cake</label
+          >
+          <label
+            ><input type="checkbox" value="EgglessPastry" /> Eggless
+            Pastry</label
+          >
+          <label
+            ><input type="checkbox" value="FruitCream" /> Fruit Cream</label
+          >
+          <label
+            ><input type="checkbox" value="FruitCustard" /> Fruit Custard</label
+          >
+          <label
+            ><input type="checkbox" value="WalnutBrownie" /> Walnut
+            Brownie</label
+          >
+          <label><input type="checkbox" value="Cake" /> Cake</label>
+          <label><input type="checkbox" value="Pastry" /> Pastry</label>
+          <label
+            ><input type="checkbox" value="OreoDessert" /> Oreo Dessert</label
+          >
+        </div>
+      </details>
+
+      <details>
+        <summary>Regional & Special Dishes</summary>
+        <div class="options">
+          <label><input type="checkbox" value="Khichdi" /> Khichdi</label>
+          <label
+            ><input type="checkbox" value="LittiChokha" /> Litti Chokha</label
+          >
+          <label
+            ><input type="checkbox" value="ZunkaBhakri" /> Zunka Bhakri</label
+          >
+          <label
+            ><input type="checkbox" value="GujaratiHandvo" /> Gujarati
+            Handvo</label
+          >
+          <label><input type="checkbox" value="Undhiyu" /> Undhiyu</label>
+          <label
+            ><input type="checkbox" value="RajasthaniDal" /> Rajasthani
+            Dal</label
+          >
+          <label><input type="checkbox" value="Dhokla" /> Dhokla</label>
+          <label><input type="checkbox" value="Usal" /> Usal</label>
+        </div>
+      </details>
+
+      <button type="submit" data-i18n="btnSubmit">Submit</button>
+    </form>
+
+    <div id="listTools" hidden>
+      <span id="editHint" data-i18n="editHint" hidden
+        >Edit mode: changes update the overall list and both PDFs</span
+      >
+      <button type="button" id="editListBtn" class="edit-btn">Edit</button>
+    </div>
+
+    <div class="ingredient-list"></div>
+
+    <div id="downloadActions" hidden>
+      <button
+        type="button"
+        id="downloadMenuBtn"
+        class="download-btn"
+        data-i18n="btnMenuPdf">
+        Download Catering Menu PDF
+      </button>
+      <button
+        type="button"
+        id="downloadIngredientBtn"
+        class="download-btn secondary"
+        data-i18n="btnIngPdf"
+        hidden>
+        Download Ingredient List PDF
+      </button>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="hindi.js"></script>
+    <script src="lang.js"></script>
+    <script src="dialog.js"></script>
+    <script src="dishrecipe.js"></script>
+    <script src="EvaluateUnit.js"></script>
+    <script src="script.js"></script>
+    <script src="pdf.js"></script>
+    <script src="edit.js"></script>
+  </body>
+</html>
